@@ -74,8 +74,28 @@
 				#main section > header.major { text-align: center; }
 				@media screen and (max-width: 736px) { #main section > h2, #main section > header.major h2 { font-size: 1.9em; } }
 
+				/* Opening research paragraph, slightly larger */
+				#one .research-lead { font-size: 1.15em; line-height: 1.7; border: 2px solid #3f21ab; border-radius: 8px; background: #fafafa; padding: 1.4em 1.8em; margin: 0; flex: 1; }
+				#one .lead-row { display: flex; align-items: center; justify-content: center; gap: 2.5em; margin: 0 auto 2.5em auto; }
+				/* On wide screens: box exactly as wide as the column below, telescope placed in the margin on its left */
+				@media screen and (min-width: 1500px) {
+					#one .lead-row { display: block; position: relative; max-width: 52em; }
+					#one .lead-image { position: absolute; right: 100%; top: 50%; margin-right: 2.5em; transform: translateY(-50%) rotate(-25deg); }
+				}
+				#one .lead-image { flex: 0 0 auto; width: 260px; height: auto; transform: rotate(-25deg); }
+				@media screen and (max-width: 980px) { #one .lead-image { width: 170px; } }
+				@media screen and (max-width: 736px) { #one .lead-row { flex-direction: column; gap: 1.5em; } #one .lead-image { width: 160px; } }
+
+				/* Collaborations: narrower paragraph with white space around */
+				#one p.collab { max-width: min(100%, 52em); margin: 2.2em auto 1.4em auto; }
+				#one p.orcid { max-width: min(100%, 52em); margin: 0 auto 2.5em auto; }
+				@media screen and (max-width: 736px) { #one p.collab, #one p.orcid { max-width: 100%; } }
+
+				/* Outreach: same centered column as the CV block */
+				#four .narrow-col { max-width: min(100%, 52em); margin: 0 auto; }
+
 				/* CV-style timeline in the introduction */
-				#one ul.cv { list-style: none; padding: 0; margin: 0 0 2em 4em; border-left: 3px solid #3f21ab; }
+				#one ul.cv { list-style: none; padding: 0; width: min(100%, 52em); margin: 0 auto 1.8em auto; border-left: 3px solid #3f21ab; }
 				#one ul.cv li { display: grid; grid-template-columns: 12em 1fr; gap: 0 1.5em; padding: 0 0 1.2em 1.2em; margin: 0; }
 				#one ul.cv li:last-child { padding-bottom: 0; }
 				#one .cv-date { font-weight: 600; color: #3f21ab; white-space: nowrap; }
@@ -113,12 +133,20 @@
 				#two details.topic[open] summary h3 { font-size: 1.8em; color: #3f21ab; transition: font-size 0.2s ease; }
 				@media screen and (max-width: 736px) { #two details.topic[open] summary h3 { font-size: 1.4em; } }
 				/* Closed box: title at the top, small image centered in the remaining space */
-				#two details.topic:not([open]) summary { display: flex; flex-direction: column; height: 100%; }
+				#two details.topic:not([open]) summary { display: flex; flex-direction: column; height: 100%; gap: 1.5em; }
 				#two details.topic:not([open]) .topic-image { margin: auto; max-width: 92%; }
 				/* Smaller image for the imaging box */
 				#two details.topic:not([open]) .topic-image-small { max-width: 70%; }
 				#two details.topic[open] .topic-image-small { max-width: 500px; }
-				#two details.topic h4 { margin: 1em 0 0.5em 0; }
+				/* Space between title and image when the box is open */
+				#two details.topic[open] .topic-image { margin-top: 1.8em; }
+				/* Slightly larger image for the first box (Delorme 1) */
+				#two details.topic:not([open]) .topic-image-large { max-width: 100%; }
+				#two details.topic[open] .topic-image-large { max-width: 780px; }
+				/* Box 1: image under the title when closed, after the text and publications when open */
+				#two details.topic[open] summary .closed-only { display: none; }
+				#two details.topic[open] .open-image { margin-top: 2em; }
+				#two details.topic h4 { margin: 1.5em 0 0.5em 0; padding-top: 1.2em; border-top: 1px solid rgba(160, 160, 160, 0.45); }
 				#two ul.papers { padding-left: 1.1em; margin-left: 2em; font-size: 0.9em; }
 				#two ul.papers li { margin-bottom: 0.6em; }
 				@media screen and (max-width: 980px) { #two .topics { grid-template-columns: 1fr; } #two details.topic { min-height: 0; padding: 1.8em 1.6em 1em 1.6em; } }
@@ -162,10 +190,12 @@
 						<header class="major">
 							<h2>Introduction<br /></h2>
 						</header>
-						<p style="text-align: justify;">My research focuses on <b>giant exoplanets that we can directly image</b>.
-							I study these gas giants, their atmospheres, and their environments using high-contrast imaging techniques.
-							I mainly use the Mid-Infrared Instrument MIRI of the James Webb Space Telescope, through both its coronagraphic imaging and its Medium-Resolution Spectrometer MRS,
-							to detect and characterize exoplanets, as well as circumstellar and circumplanetary disks.</p>
+						<div class="lead-row">
+							<img class="lead-image" src="images/Webb.jpg" alt="The James Webb Space Telescope" />
+							<p class="research-lead" style="text-align: justify;">My research focuses on <b>giant exoplanets that we can directly image</b>: their atmospheres and, for the youngest ones, the circumplanetary disks that surround them.
+							Using and developing high-contrast techniques, I mainly observe them at mid-infrared wavelengths with the Mid-Infrared Instrument MIRI of the James Webb Space Telescope,
+							using both MIRI’s coronagraphs and its Medium-Resolution Spectrometer MRS, to characterize them in more detail and reveal their composition.</p>
+						</div>
 						<ul class="cv">
 							<li>
 								<span class="cv-date">Since Nov. 2026</span>
@@ -190,16 +220,16 @@
 								</div>
 							</li>
 						</ul>
-						<p style="text-align: justify;"><b><u>Collaborations:</u></b>
+						<p class="collab" style="text-align: justify;"><b><u>Collaborations:</u></b>
 							I am involved in several JWST observing programs dedicated to exoplanetary systems: I am the PI of program GO
 							<a href="https://www.stsci.edu/jwst/science-execution/program-information?id=11799" target="_blank">11799</a>
 							and the co-PI of GO <a href="https://www.stsci.edu/jwst-program-info/download/jwst/pdf/3647/" target="_blank">3647</a>,
-							both aimed at characterizing some of the coldest giant planets.
+							both aimed at characterizing some of the coldest directly imaged giant planets.
 							I was a member of the European Guaranteed Time Observation GTO ExoMIRI team, dedicated to the study of exoplanets and brown dwarfs with JWST/MIRI,
 							as well as of the GTO Telescope Science Team <a href="https://www.stsci.edu/~marel/jwsttelsciteam.html" target="_blank">GTO TST</a> led at STScI.
 							I also joined the Early Release Science program <a href="https://www.stsci.edu/jwst/science-execution/approved-programs/dd-ers/program-1386" target="_blank">1386</a>,
 							focused on high-contrast imaging of exoplanets and exoplanetary systems with JWST.</p>
-						<p><b><u>ORCID:</u></b> <a href="https://orcid.org/0000-0002-2918-8479" target="_blank">ORCID Profile</a></p>
+						<p class="orcid"><b><u>ORCID:</u></b> <a href="https://orcid.org/0000-0002-2918-8479" target="_blank">ORCID Profile</a></p>
 					</section>
 				<!-- Two -->
 					<section id="two">
@@ -211,30 +241,34 @@
 							<!-- Topic 1 -->
 							<details class="topic">
 								<summary><h3>Circumplanetary disks around young accreting exoplanets</h3>
-									<img class="topic-image" src="images/Delorme1.jpg" alt="JWST/MIRI MRS observations of Delorme 1 AB b: image of the system and mid-infrared spectrum of the companion and its circumplanetary disk" /></summary>
-								<p class="topic-caption">Extracted spectra of the binary host star and its companion across the MIRI/MRS bands.
-									The red region marks where the planet's atmosphere dominates the spectrum, while the brown region marks the wavelengths dominated by the circumplanetary disk, which is rich in hydrocarbons.</p>
+									<img class="topic-image topic-image-large closed-only" src="images/Delorme1.jpg" alt="JWST/MIRI MRS observations of Delorme 1 AB b: image of the system and mid-infrared spectrum of the companion and its circumplanetary disk" /></summary>
 								<p style="text-align: justify;">
-									Young forming giant exoplanets accrete material from their immediate environment, a circumplanetary disk of gas and dust.
+									Young forming giant exoplanets accrete material from their immediate environment, a circumplanetary disk of <b>gas and dust</b>.
 									These disks were mainly revealed through the infrared excess of young companions, or imaged at sub-millimeter wavelengths.
-									JWST/MIRI now opens a new window on these disks: its medium-resolution spectroscopy gives access to their mid-infrared spectra, allowing us to unveil their composition.
+									JWST/MIRI now opens a new window on these disks: its medium-resolution spectroscopy gives <b>access to their mid-infrared spectra</b>, allowing us to <b>unveil their composition</b>.
 								</p>
 								<h4>Publications:</h4>
 								<ul class="papers">
 									<li>Medium-resolution spectroscopy reveals a carbon-rich circumplanetary disk around the young accreting exoplanet Delorme 1 AB b
 										(<a href="https://www.aanda.org/articles/aa/full_html/2025/12/aa56792-25/aa56792-25.html" target="_blank">Mâlin et al. 2025b</a>)</li>
 								</ul>
+								<img class="topic-image topic-image-large open-image" src="images/Delorme1.jpg" alt="JWST/MIRI MRS observations of Delorme 1 AB b: image of the system and mid-infrared spectrum of the companion and its circumplanetary disk" />
+								<p class="topic-caption" style="text-align: center; margin-bottom: 0.4em;">The Delorme 1 system observed with JWST/MIRI MRS (images from <a href="https://www.aanda.org/articles/aa/full_html/2025/12/aa56792-25/aa56792-25.html" target="_blank">Mâlin et al. 2025b</a>).</p>
+								<p class="topic-caption" style="margin-top: 0;"><b>Left:</b> JWST/MIRI MRS image of the binary host star Delorme 1 AB and its companion Delorme 1 AB b.
+									<b>Right:</b> extracted spectra of the binary host star and its companion across the MIRI/MRS bands.
+									The red region marks where the planet's atmosphere dominates the spectrum, while the brown region marks the wavelengths dominated by the circumplanetary disk, which is rich in hydrocarbons.</p>
 							</details>
 
 							<!-- Topic 2 -->
 							<details class="topic">
-								<summary><h3>High-contrast spectroscopy of exoplanet atmospheres</h3></summary>
+								<summary><h3>High-contrast spectroscopy of exoplanet atmospheres</h3>
+									<img class="topic-image closed-only" src="images/MolecMaps.jpg" alt="Molecular maps obtained with JWST/MIRI MRS" /></summary>
 								<p style="text-align: justify;">
 									We are developing high-contrast spectroscopy methods to detect exoplanets and unveil their properties with JWST/MIRI MRS.
-									During my Ph.D., I estimated the performance of this instrument for characterizing exoplanet atmospheres using cross-correlation methods such as <i>molecular mapping</i>.
+									During my Ph.D., I estimated the <b>performance</b> of this instrument for characterizing exoplanet atmospheres using <b>cross-correlation methods</b>.
 									We then applied these methods to the ERS data to assess the performance of the instrument on real observations.
 								</p>
-								<p style="text-align: justify; margin-top: -1em;">Much more work is ongoing, so stay tuned, and feel free to reach out if you would like to know more!</p>
+								<p style="text-align: justify; margin-top: -1em;">Much more work is ongoing: stay tuned, and feel free to reach out if you would like to know more!</p>
 								<h4>Publications:</h4>
 								<ul class="papers">
 									<li>Simulated performance of the molecular mapping for young giant exoplanets with the Medium-Resolution Spectrometer of JWST/MIRI
@@ -242,24 +276,22 @@
 									<li>The JWST Early Release Science Program for Direct Observations of Exoplanetary Systems. VII. Molecular Mapping Performance with JWST/MIRI MRS: VHS 1256 b as a Case Study
 										(<a href="https://iopscience.iop.org/article/10.3847/1538-3881/ae5240" target="_blank">Mâlin et al. 2026</a>)</li>
 								</ul>
+								<img class="topic-image open-image" src="images/MolecMaps.jpg" alt="Molecular maps obtained with JWST/MIRI MRS" />
+								<p class="topic-caption" style="text-align: center; margin-bottom: 0.4em;">JWST/MIRI MRS data cubes (image from ongoing work).</p>
+								<p class="topic-caption" style="margin-top: 0;"><b>Left:</b> JWST/MIRI MRS image showing the median flux across all wavelengths, dominated by the stellar diffraction pattern.
+									<b>Right:</b> the same data cross-correlated with an atmospheric model template, which suppresses the star and reveals the planet, following the method of <a href="https://www.aanda.org/articles/aa/full_html/2023/03/aa45094-22/aa45094-22.html" target="_blank">Mâlin et al. 2023</a>.</p>
 							</details>
 
 							<!-- Topic 3 -->
 							<details class="topic">
 								<summary><h3>Imaging exoplanets and debris disks in the mid-infrared</h3>
-									<img class="topic-image topic-image-small" src="images/ExoplanetsSystems.jpg" alt="Exoplanetary systems imaged with the JWST/MIRI coronagraphs" /></summary>
-								<p class="topic-caption" style="text-align: center; margin-bottom: 0.4em;">JWST/MIRI coronagraphic images of exoplanetary systems in the mid-infrared.</p>
-								<p class="topic-caption" style="margin-top: 0;"><b>Left:</b> discovery of TWA 7 b, a Saturn-mass planet. Blue: 1.6 µm, Very Large Telescope/SPHERE, tracing the debris disk;
-									orange: 11 µm, James Webb Space Telescope/MIRI, tracing the planet
-									(image credit: <a href="https://esawebb.org/images/weic2512/" target="_blank">ESA/Webb press release</a>).
-									<b>Top right:</b> HD 95086, where MIRI images both the planet, constraining its atmospheric properties, and the inner disk, analogous to the asteroid belt; <i>g</i> and <i>s</i> mark a background galaxy and a background star, respectively.
-									<b>Bottom right:</b> GJ 504, for which MIRI revealed the first detection of NH<sub>3</sub> in the atmosphere of its companion.</p>
+									<img class="topic-image topic-image-small closed-only" src="images/ExoplanetsSystems.jpg" alt="Exoplanetary systems imaged with the JWST/MIRI coronagraphs" /></summary>
 								<p style="text-align: justify;">
 									The coronagraphs of JWST/MIRI unveil exoplanetary systems at longer wavelengths than ever before, imaging them between 10 and 23 µm.
-									Covering this broader wavelength range strongly reduces the uncertainties on the atmospheric properties of directly imaged planets,
-									and now makes it possible to detect ammonia, a major absorber in the atmospheres of cold planets.
-									MIRI also reveals the inner dust belts of these systems, analogous to the asteroid belt in our Solar System.
-									Most of all, it allows us to discover and image cold, low-mass planets that were out of reach until now.
+									Covering this broader wavelength range strongly reduces the uncertainties on the <b>atmospheric properties</b> of directly imaged planets,
+									and now makes it possible to <b>detect ammonia</b>, a major absorber in the atmospheres of cold planets.
+									MIRI also reveals the <b>inner dust belts</b> of these systems, analogous to the asteroid belt in our Solar System.
+									Most of all, it allows us to <b>discover and image cold, low-mass planets</b> that were out of reach until now.
 								</p>
 								<h4>Publications:</h4>
 								<ul class="papers">
@@ -274,6 +306,13 @@
 										(<a href="https://www.nature.com/articles/s41586-025-09150-4" target="_blank">Lagrange et al. 2025</a>,
 										<a href="https://webbtelescope.org/contents/news-releases/2025/news-2025-126" target="_blank">Webb science release</a>)</li>
 								</ul>
+								<img class="topic-image topic-image-small open-image" src="images/ExoplanetsSystems.jpg" alt="Exoplanetary systems imaged with the JWST/MIRI coronagraphs" />
+								<p class="topic-caption" style="text-align: center; margin-bottom: 0.4em;">JWST/MIRI coronagraphic images of exoplanetary systems in the mid-infrared.</p>
+								<p class="topic-caption" style="margin-top: 0;"><b>Left:</b> discovery of TWA 7 b, a Saturn-mass planet. Blue: 1.6 µm, Very Large Telescope/SPHERE, tracing the debris disk;
+									orange: 11 µm, James Webb Space Telescope/MIRI, tracing the planet
+									(image credit: <a href="https://esawebb.org/images/weic2512/" target="_blank">ESA/Webb press release</a>).
+									<b>Top right:</b> HD 95086 (image from <a href="https://www.aanda.org/articles/aa/full_html/2024/10/aa50470-24/aa50470-24.html" target="_blank">Mâlin et al. 2024</a>), where MIRI images both the planet, constraining its atmospheric properties, and the inner disk, analogous to the asteroid belt; <i>g</i> and <i>s</i> mark a background galaxy and a background star, respectively.
+									<b>Bottom right:</b> GJ 504 (image from <a href="https://www.aanda.org/articles/aa/full_html/2025/01/aa52695-24/aa52695-24.html" target="_blank">Mâlin et al. 2025a</a>), for which MIRI revealed the first detection of NH<sub>3</sub> in the atmosphere of its companion.</p>
 							</details>
 
 						</div>
@@ -282,15 +321,17 @@
 				<!-- Added -->
 					<section id="four">
 						<h2>Outreach<br/></h2>
-						<p style="text-align: justify;"> I am deeply committed to science outreach and to promoting the role of <b>women and diversity</b> in science.
-							Over the years, I have taken part in various initiatives, from public talks to school visits introducing students to careers in astronomy,
-							as well as hands-on activities in primary schools through mentorship programs.
-							I am always happy to share outreach materials such as presentations, references, and tools, so feel free to get in touch.</p>
-							<p style="margin-bottom: 0.4em; margin-left: 1.5em;"><b>Public presentations available on YouTube in French:</b></p>
-							<ul style="margin-left: 3.5em;">
-								<li>“Imager les exoplanètes avec le JWST”, Société Française de Physique (2023) <a href="https://www.youtube.com/watch?v=gy5TgYj0o4Y" target="_blank">Video</a></li>
-								<li>“La présence des femmes en astronomie et astrophysique”, Séminaire de culture scientifique de l'Observatoire de Paris (2020) <a href="https://www.youtube.com/watch?v=7vRk1KQWijA" target="_blank">Video</a></li>
-							</ul>
+						<div class="narrow-col">
+							<p style="text-align: justify;"> I am deeply committed to science outreach and to promoting the role of <b>women and diversity</b> in science.
+								Over the years, I have taken part in various initiatives, from public talks to school visits introducing students to careers in astronomy,
+								as well as hands-on activities in primary schools through mentorship programs.
+								I am always happy to share outreach materials such as presentations, references, and tools, so feel free to get in touch.</p>
+								<p style="margin-bottom: 0.4em;"><b>Public presentations available on YouTube in French:</b></p>
+								<ul style="margin-left: 2em;">
+									<li>“Imager les exoplanètes avec le JWST”, Société Française de Physique (2023) <a href="https://www.youtube.com/watch?v=gy5TgYj0o4Y" target="_blank">Video</a></li>
+									<li>“La présence des femmes en astronomie et astrophysique”, Séminaire de culture scientifique de l'Observatoire de Paris (2020) <a href="https://www.youtube.com/watch?v=7vRk1KQWijA" target="_blank">Video</a></li>
+								</ul>
+						</div>
 					</section>
 				<!-- Three -->
 
